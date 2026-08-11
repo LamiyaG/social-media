@@ -18,6 +18,16 @@ public class SocialService {
     }
 
     public SocialUser createUsers(SocialUser socialUser) {
+        if(socialUser.getSocialProfile() !=null){
+            socialUser.getSocialProfile().setUser(socialUser);
+        }
         return socialUserRepo.save(socialUser);
+    }
+
+    public SocialUser deleteUsers(Long id) {
+        SocialUser socialUser = socialUserRepo.findById(id)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+        socialUserRepo.delete(socialUser);
+        return socialUser;
     }
 }

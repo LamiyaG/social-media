@@ -8,6 +8,9 @@ import com.social.media.repositories.PostRepo;
 import com.social.media.repositories.SocialGroupRepo;
 import com.social.media.repositories.SocialProfileRepo;
 import com.social.media.repositories.SocialUserRepo;
+import com.social.media.services.DatabaseService;
+import jakarta.persistence.EntityManager;
+import jakarta.transaction.Transactional;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -28,8 +31,10 @@ public class DataInitializer {
     }
 
     @Bean
-    public CommandLineRunner initializeData() {
+    public CommandLineRunner initializeData(DatabaseService databaseService) {
         return args -> {
+            //databaseService.resetTable();
+
             // Create some users
             SocialUser user1 = new SocialUser();
             SocialUser user2 = new SocialUser();

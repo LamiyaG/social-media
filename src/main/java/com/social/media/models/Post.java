@@ -4,9 +4,10 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.Objects;
+
 @Entity
-@Setter
-@Getter
+@Data
 @NoArgsConstructor
 @AllArgsConstructor
 public class Post {
@@ -18,4 +19,9 @@ public class Post {
     @JoinColumn(name = "user_id")
     @JsonIgnore
     private SocialUser socialUser;
+
+    @Override
+    public int hashCode(){
+        return Objects.hash(id);
+    }
 }
